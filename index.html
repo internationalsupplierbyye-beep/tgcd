@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thailand Guide - Customer Form</title>
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --border: #e2e8f0;
+    }
+    body {
+      font-family: system-ui, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      padding: 20px;
+      margin: 0;
+    }
+    .form-container {
+      background: var(--card-bg);
+      width: 100%;
+      max-width: 500px;
+      padding: 24px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+      border: 1px solid var(--border);
+    }
+    .header { text-align: center; margin-bottom: 24px; }
+    .header h2 { margin: 0 0 8px; color: var(--primary); }
+    .header p { margin: 0; font-size: 14px; color: #64748b; }
+    
+    .field { margin-bottom: 16px; display: flex; flex-direction: column; }
+    .field label { font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+    .field input, .field select {
+      padding: 10px 12px; font-size: 14px; border: 1px solid #cbd5e1;
+      border-radius: 8px; outline: none; transition: border-color 0.2s;
+    }
+    .field input:focus, .field select:focus { border-color: var(--primary); }
+    
+    .docs-container {
+      background: #f1f5f9; padding: 16px; border-radius: 10px; border: 1px dashed #cbd5e1; margin-bottom: 16px;
+    }
+    .docs-container h4 { margin: 0 0 12px; font-size: 14px; color: var(--primary); }
+    
+    .btn {
+      width: 100%; padding: 12px; background: var(--primary); color: white;
+      border: none; border-radius: 8px; font-size: 15px; font-weight: bold;
+      cursor: pointer; transition: background 0.2s; margin-top: 10px;
+    }
+    .btn:hover { background: #4338ca; }
+    .btn:disabled { background: #94a3b8; cursor: not-allowed; }
+    .message { margin-top: 16px; font-size: 13px; text-align: center; font-weight: bold; }
+    .success { color: #16a34a; } .error { color: #dc2626; }
+  </style>
+</head>
+<body>
+
+  <div class="form-container">
+    <div class="header">
+      <h2>THAILAND GUIDE</h2>
+      <p>ဝန်ဆောင်မှုရယူရန် အချက်အလက်များဖြည့်ပါ</p>
+    </div>
+
+    <form id="customerForm">
+      <div class="field">
+        <label for="cusName">အမည် (Name)</label>
+        <input type="text" id="cusName" placeholder="သင့်အမည်ထည့်ပါ" required>
+      </div>
+
+      <div class="field">
+        <label for="cusPhone">ဖုန်းနံပါတ် (Phone)</label>
+        <input type="tel" id="cusPhone" placeholder="0XXXXXXXXX" required>
+      </div>
+
+      <div class="field">
+        <label for="serviceType">ဝန်ဆောင်မှုအမျိုးအစား (Service)</label>
+        <select id="serviceType" required>
+          <option value="">-- ဝန်ဆောင်မှု ရွေးချယ်ပါ --</option>
+        </select>
+      </div>
+
+      <div id="dynamicDocsArea" class="docs-container" style="display: none;">
+        <h4>လိုအပ်သော စာရွက်စာတမ်းများ တင်ပေးပါ</h4>
+        <div id="docsList"></div>
+      </div>
+
+      <button type="submit" class="btn" id="submitBtn">တင်သွင်းမည် (Submit)</button>
+      <div id="statusMessage" class="message"></div>
+    </form>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+    import { getFirestore, doc, getDoc
